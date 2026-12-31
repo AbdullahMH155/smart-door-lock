@@ -5,7 +5,7 @@
 const char* AP_SSID = "SmartLock_AP";
 const char* AP_PASS = "12345678";   // لازم 8 أحرف أو أكثر
 
-// ===== UART2 pins (زي ما انت اخترت) =====
+// ===== UART2 pins =====
 static const int UART_RX = 13;  // ESP32 RX  (من PIC TX عبر مقسم)
 static const int UART_TX = 12;  // ESP32 TX  (إلى PIC RX)
 
@@ -55,9 +55,7 @@ void handleClose() {
 }
 
 void handleStatus() {
-  // نطلب من PIC لو كنت عامل ردود (اختياري)
-  // Serial2.print("S\n");
-  // هنا بنعرض صفحة وخلاص
+  // The PIC's reply shows in the Serial Monitor, not on this page
   server.send(200, "text/plain", "OK - If PIC replies, check Serial Monitor.");
 }
 
@@ -88,7 +86,7 @@ void setup() {
 void loop() {
   server.handleClient();
 
-  // (اختياري) لو PIC بيرد بسطر \n هنطبعه
+  // Show replies from the PIC in the Serial Monitor
   if (Serial2.available()) {
     String resp = Serial2.readStringUntil('\n');
     resp.trim();
